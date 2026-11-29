@@ -59,60 +59,346 @@ Resources:
         EnforceWorkGroupConfiguration: true
         PublishCloudWatchMetricsEnabled: true
 
-  TbRawIngestions:
+  tb_raw_ingestions:
     Type: AWS::Glue::Table
-
-    DependsOn:
-      - GlueDatabase
-
     Properties:
       CatalogId: !Ref AWS::AccountId
       DatabaseName: !Ref GlueDatabase
-
       TableInput:
         Name: tb_raw_ingestions
-
-        Description: >
-          Tabela externa de ingestões RAW de telemetria.
-
+        Description: Dados brutos de telemetria dos veículos
         TableType: EXTERNAL_TABLE
 
         Parameters:
-          classification: parquet
+          classification: json
           EXTERNAL: "TRUE"
-          parquet.compression: SNAPPY
+          projection.enabled: "false"
 
         PartitionKeys:
           - Name: ymd
-            Type: int
-            Comment: Data de referência no formato YYYYMMDD.
+            Type: string
 
         StorageDescriptor:
-          Location: !Sub
-            - s3://${Bucket}/data/tb_raw_ingestions/
-            - Bucket: !Ref DataBucketRaw
-
-          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
-
-          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+          Location: !Sub "s3://${DataBucketRaw}/data/historico/"
+          
+          InputFormat: org.apache.hadoop.mapred.TextInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat
 
           SerdeInfo:
-            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
-
-          StoredAsSubDirectories: false
+            SerializationLibrary: org.openx.data.jsonserde.JsonSerDe
+            Parameters:
+              ignore.malformed.json: "false"
 
           Columns:
-            - Name: registrado_em
+            - Name: corrida_id
               Type: string
 
-            - Name: evento
+            - Name: cliente_id
+              Type: string
+
+            - Name: veiculo_id
+              Type: string
+
+            - Name: sessao_id
               Type: string
 
             - Name: topico
               Type: string
 
+            - Name: evento
+              Type: string
+
+            - Name: registrado_em
+              Type: string
+
             - Name: payload
-              Type: struct<metricas:struct<temperatura_arrefecimento:double,rpm_motor:double,temperatura_pressao_pneu:double,temperatura_freio:double>>
+              Type: >
+                struct<
+                  schema_version:int,
+                  sessao_id:string,
+                  sequencia:int,
+                  timestamp:string,
+                  cliente_id:string,
+                  veiculo_id:string,
+                  cenario:string,
+                  volta:int,
+                  geolocalizacao:struct<
+                    sistema:string,
+                    pista:string,
+                    x:int,
+                    y:int,
+                    indice_ponto:int,
+                    total_pontos:int,
+                    trecho:string
+                  >,
+                  metricas:struct<
+                    pressao_oleo:struct<
+                      sensor_id:string,
+                      pressao_oleo_bar:double,
+                      tensao_sensor_v:double
+                    >,
+                    temperatura_arrefecimento:struct<
+                      sensor_id:string,
+                      temperatura_arrefecimento_c:double,
+                      resistencia_pt100_ohm:double
+                    >,
+                    rpm_motor:struct<
+                      sensor_id:string,
+                      rotacao_motor_rpm:int
+                    >,
+                    temperatura_pressao_pneu:struct<
+                      de:struct<
+                        sensor_id:string,
+                        temperatura_pneu_c:double,
+                        pressao_pneu_bar:double,
+                        tensao_pressao_v:double
+                      >,
+                      dd:struct<
+                        sensor_id:string,
+                        temperatura_pneu_c:double,
+                        pressao_pneu_bar:double,
+                        tensao_pressao_v:double
+                      >,
+                      te:struct<
+                        sensor_id:string,
+                        temperatura_pneu_c:double,
+                        pressao_pneu_bar:double,
+                        tensao_pressao_v:double
+                      >,
+                      td:struct<
+                        sensor_id:string,
+                        temperatura_pneu_c:double,
+                        pressao_pneu_bar:double,
+                        tensao_pressao_v:double
+                      >
+                    >,
+                    temperatura_freio:struct<
+                      de:struct<
+                        sensor_id:string,
+                        temperatura_freio_c:double
+                      >,
+                      dd:struct<
+                        sensor_id:string,
+                        temperatura_freio_c:double
+                      >,
+                      te:struct<
+                        sensor_id:string,
+                        temperatura_freio_c:double
+                      >,
+                      td:struct<
+                        sensor_id:string,
+                        temperatura_freio_c:double
+                      >
+                    >
+                  >
+                >
+
+  tb_trusted_ingestions:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseName: !Ref GlueDatabase
+
+      TableInput:
+        Name: tb_trusted_ingestions
+        Description: Dados tratados e normalizados de telemetria dos veículos
+        TableType: EXTERNAL_TABLE
+
+        Parameters:
+          classification: parquet
+          EXTERNAL: "TRUE"
+
+        PartitionKeys:
+          - Name: ymd
+            Type: string
+
+        StorageDescriptor:
+          Location: !Sub "s3://${Bucket2}/data/historico/"
+
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
+
+          Compressed: true
+
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
+
+          Columns:
+            # Identificação da corrida
+            - Name: corrida_id
+              Type: string
+
+            - Name: cliente_id
+              Type: string
+
+            - Name: veiculo_id
+              Type: string
+
+            - Name: sessao_id
+              Type: string
+
+            - Name: topico
+              Type: string
+
+            - Name: evento
+              Type: string
+
+            - Name: registrado_em
+              Type: string
+
+            # Payload
+            - Name: payload_schema_version
+              Type: int
+
+            - Name: payload_sessao_id
+              Type: string
+
+            - Name: payload_sequencia
+              Type: int
+
+            - Name: payload_timestamp
+              Type: string
+
+            - Name: payload_cliente_id
+              Type: string
+
+            - Name: payload_veiculo_id
+              Type: string
+
+            - Name: payload_cenario
+              Type: string
+
+            - Name: payload_volta
+              Type: int
+
+            # Geolocalização
+            - Name: payload_geolocalizacao_sistema
+              Type: string
+
+            - Name: payload_geolocalizacao_pista
+              Type: string
+
+            - Name: payload_geolocalizacao_x
+              Type: int
+
+            - Name: payload_geolocalizacao_y
+              Type: int
+
+            - Name: payload_geolocalizacao_indice_ponto
+              Type: int
+
+            - Name: payload_geolocalizacao_total_pontos
+              Type: int
+
+            - Name: payload_geolocalizacao_trecho
+              Type: string
+
+            # Pressão do óleo
+            - Name: payload_metricas_pressao_oleo_sensor_id
+              Type: string
+
+            - Name: payload_metricas_pressao_oleo_pressao_oleo_bar
+              Type: double
+
+            - Name: payload_metricas_pressao_oleo_tensao_sensor_v
+              Type: double
+
+            # Temperatura do arrefecimento
+            - Name: payload_metricas_temperatura_arrefecimento_sensor_id
+              Type: string
+
+            - Name: payload_metricas_temperatura_arrefecimento_temperatura_arrefecimento_c
+              Type: double
+
+            - Name: payload_metricas_temperatura_arrefecimento_resistencia_pt100_ohm
+              Type: double
+
+            # RPM
+            - Name: payload_metricas_rpm_motor_sensor_id
+              Type: string
+
+            - Name: payload_metricas_rpm_motor_rotacao_motor_rpm
+              Type: int
+
+            # Pneus - dianteiro esquerdo
+            - Name: payload_metricas_temperatura_pressao_pneu_de_sensor_id
+              Type: string
+
+            - Name: payload_metricas_temperatura_pressao_pneu_de_temperatura_pneu_c
+              Type: double
+
+            - Name: payload_metricas_temperatura_pressao_pneu_de_pressao_pneu_bar
+              Type: double
+
+            - Name: payload_metricas_temperatura_pressao_pneu_de_tensao_pressao_v
+              Type: double
+
+            # Pneus - dianteiro direito
+            - Name: payload_metricas_temperatura_pressao_pneu_dd_sensor_id
+              Type: string
+
+            - Name: payload_metricas_temperatura_pressao_pneu_dd_temperatura_pneu_c
+              Type: double
+
+            - Name: payload_metricas_temperatura_pressao_pneu_dd_pressao_pneu_bar
+              Type: double
+
+            - Name: payload_metricas_temperatura_pressao_pneu_dd_tensao_pressao_v
+              Type: double
+
+            # Pneus - traseiro esquerdo
+            - Name: payload_metricas_temperatura_pressao_pneu_te_sensor_id
+              Type: string
+
+            - Name: payload_metricas_temperatura_pressao_pneu_te_temperatura_pneu_c
+              Type: double
+
+            - Name: payload_metricas_temperatura_pressao_pneu_te_pressao_pneu_bar
+              Type: double
+
+            - Name: payload_metricas_temperatura_pressao_pneu_te_tensao_pressao_v
+              Type: double
+
+            # Pneus - traseiro direito
+            - Name: payload_metricas_temperatura_pressao_pneu_td_sensor_id
+              Type: string
+
+            - Name: payload_metricas_temperatura_pressao_pneu_td_temperatura_pneu_c
+              Type: double
+
+            - Name: payload_metricas_temperatura_pressao_pneu_td_pressao_pneu_bar
+              Type: double
+
+            - Name: payload_metricas_temperatura_pressao_pneu_td_tensao_pressao_v
+              Type: double
+
+            # Freios - dianteiro esquerdo
+            - Name: payload_metricas_temperatura_freio_de_sensor_id
+              Type: string
+
+            - Name: payload_metricas_temperatura_freio_de_temperatura_freio_c
+              Type: double
+
+            # Freios - dianteiro direito
+            - Name: payload_metricas_temperatura_freio_dd_sensor_id
+              Type: string
+
+            - Name: payload_metricas_temperatura_freio_dd_temperatura_freio_c
+              Type: double
+
+            # Freios - traseiro esquerdo
+            - Name: payload_metricas_temperatura_freio_te_sensor_id
+              Type: string
+
+            - Name: payload_metricas_temperatura_freio_te_temperatura_freio_c
+              Type: double
+
+            # Freios - traseiro direito
+            - Name: payload_metricas_temperatura_freio_td_sensor_id
+              Type: string
+
+            - Name: payload_metricas_temperatura_freio_td_temperatura_freio_c
+              Type: double
 
 Outputs:
 
