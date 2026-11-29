@@ -15,6 +15,10 @@ Parameters:
     Type: String
     Description: Bucket S3 com os arquivos RAW de telemetria.
 
+  DataBucketTrusted:
+    Type: String
+    Description: Bucket S3 destinado aos dados da camada TRUSTED.
+
   GlueDatabaseName:
     Type: String
     Default: g6_glue_catalog_caio_2026
@@ -213,7 +217,7 @@ Resources:
             Type: string
 
         StorageDescriptor:
-          Location: !Sub "s3://${Bucket2}/data/historico/"
+          Location: !Sub "s3://${DataBucketTrusted}/data/historico/"
 
           InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
           OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
@@ -420,4 +424,8 @@ Outputs:
 
   RawTableLocation:
     Description: Local dos arquivos RAW.
-    Value: !Sub s3://${DataBucketRaw}/data/tb_raw_ingestions/
+    Value: !Sub s3://${DataBucketRaw}/data/historico/
+  
+  TrustedTableLocation:
+    Description: Local dos arquivos TRUSTED.
+    Value: !Sub s3://${DataBucketTrusted}/data/historico/
