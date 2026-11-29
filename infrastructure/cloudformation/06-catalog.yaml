@@ -59,7 +59,7 @@ Resources:
         EnforceWorkGroupConfiguration: true
         PublishCloudWatchMetricsEnabled: true
 
-  tb_raw_ingestions:
+  TbRawIngestions:
     Type: AWS::Glue::Table
     Properties:
       CatalogId: !Ref AWS::AccountId
@@ -193,7 +193,7 @@ Resources:
                   >
                 >
 
-  tb_trusted_ingestions:
+  TbTrustedIngestions:
     Type: AWS::Glue::Table
     Properties:
       CatalogId: !Ref AWS::AccountId
