@@ -116,196 +116,196 @@ Resources:
             - Name: metricas
               Type: "struct<pressao_oleo:struct<sensor_id:string,pressao_oleo_bar:double,tensao_sensor_v:double>,temperatura_arrefecimento:struct<sensor_id:string,temperatura_arrefecimento_c:double,resistencia_pt100_ohm:double>,rpm_motor:struct<sensor_id:string,rotacao_motor_rpm:int>,temperatura_pressao_pneu:struct<de:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>,dd:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>,te:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>,td:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>>,temperatura_freio:struct<de:struct<sensor_id:string,temperatura_freio_c:double>,dd:struct<sensor_id:string,temperatura_freio_c:double>,te:struct<sensor_id:string,temperatura_freio_c:double>,td:struct<sensor_id:string,temperatura_freio_c:double>>>>"
 
-TbTrustedIngestions:
-  Type: AWS::Glue::Table
-  Properties:
-    CatalogId: !Ref AWS::AccountId
-    DatabaseName: !Ref GlueDatabase
+  TbTrustedIngestions:
+    Type: AWS::Glue::Table
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseName: !Ref GlueDatabase
 
-    TableInput:
-      Name: tb_trusted_ingestions
-      Description: Dados tratados, normalizados e desnormalizados de telemetria dos veículos
-      TableType: EXTERNAL_TABLE
+      TableInput:
+        Name: tb_trusted_ingestions
+        Description: Dados tratados, normalizados e desnormalizados de telemetria dos veículos
+        TableType: EXTERNAL_TABLE
 
-      Parameters:
-        classification: parquet
-        EXTERNAL: "TRUE"
+        Parameters:
+          classification: parquet
+          EXTERNAL: "TRUE"
 
-      PartitionKeys:
-        - Name: ymd
-          Type: string
-
-      StorageDescriptor:
-        Location: !Sub "s3://${DataBucketTrusted}/data/tb_trusted_ingestions/"
-
-        InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
-        OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
-
-        Compressed: true
-
-        SerdeInfo:
-          SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
-
-        Columns:
-
-          - Name: corrida_id
+        PartitionKeys:
+          - Name: ymd
             Type: string
 
-          - Name: cliente_id
-            Type: string
+        StorageDescriptor:
+          Location: !Sub "s3://${DataBucketTrusted}/data/tb_trusted_ingestions/"
 
-          - Name: veiculo_id
-            Type: string
+          InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
+          OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
 
-          - Name: sessao_id
-            Type: string
+          Compressed: true
 
-          - Name: topico
-            Type: string
+          SerdeInfo:
+            SerializationLibrary: org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
 
-          - Name: evento
-            Type: string
+          Columns:
 
-          - Name: registrado_em
-            Type: timestamp
+            - Name: corrida_id
+              Type: string
 
-          - Name: payload_schema_version
-            Type: int
+            - Name: cliente_id
+              Type: string
 
-          - Name: payload_sessao_id
-            Type: string
+            - Name: veiculo_id
+              Type: string
 
-          - Name: payload_sequencia
-            Type: int
+            - Name: sessao_id
+              Type: string
 
-          - Name: payload_timestamp
-            Type: timestamp
+            - Name: topico
+              Type: string
 
-          - Name: payload_cliente_id
-            Type: string
+            - Name: evento
+              Type: string
 
-          - Name: payload_veiculo_id
-            Type: string
+            - Name: registrado_em
+              Type: timestamp
 
-          - Name: payload_cenario
-            Type: string
+            - Name: payload_schema_version
+              Type: int
 
-          - Name: payload_volta
-            Type: int
+            - Name: payload_sessao_id
+              Type: string
 
-          - Name: payload_geolocalizacao_sistema
-            Type: string
+            - Name: payload_sequencia
+              Type: int
 
-          - Name: payload_geolocalizacao_pista
-            Type: string
+            - Name: payload_timestamp
+              Type: timestamp
 
-          - Name: payload_geolocalizacao_x
-            Type: double
+            - Name: payload_cliente_id
+              Type: string
 
-          - Name: payload_geolocalizacao_y
-            Type: double
+            - Name: payload_veiculo_id
+              Type: string
 
-          - Name: payload_geolocalizacao_indice_ponto
-            Type: int
+            - Name: payload_cenario
+              Type: string
 
-          - Name: payload_geolocalizacao_total_pontos
-            Type: int
+            - Name: payload_volta
+              Type: int
 
-          - Name: payload_geolocalizacao_trecho
-            Type: string
+            - Name: payload_geolocalizacao_sistema
+              Type: string
 
-          - Name: payload_metricas_pressao_oleo_sensor_id
-            Type: string
+            - Name: payload_geolocalizacao_pista
+              Type: string
 
-          - Name: payload_metricas_pressao_oleo_pressao_oleo_bar
-            Type: double
+            - Name: payload_geolocalizacao_x
+              Type: double
 
-          - Name: payload_metricas_pressao_oleo_tensao_sensor_v
-            Type: double
+            - Name: payload_geolocalizacao_y
+              Type: double
 
-          - Name: payload_metricas_temperatura_arrefecimento_sensor_id
-            Type: string
+            - Name: payload_geolocalizacao_indice_ponto
+              Type: int
 
-          - Name: payload_metricas_temperatura_arrefecimento_temperatura_arrefecimento_c
-            Type: double
+            - Name: payload_geolocalizacao_total_pontos
+              Type: int
 
-          - Name: payload_metricas_temperatura_arrefecimento_resistencia_pt100_ohm
-            Type: double
+            - Name: payload_geolocalizacao_trecho
+              Type: string
 
-          - Name: payload_metricas_rpm_motor_sensor_id
-            Type: string
+            - Name: payload_metricas_pressao_oleo_sensor_id
+              Type: string
 
-          - Name: payload_metricas_rpm_motor_rotacao_motor_rpm
-            Type: int
+            - Name: payload_metricas_pressao_oleo_pressao_oleo_bar
+              Type: double
 
-          - Name: payload_metricas_temperatura_pressao_pneu_de_sensor_id
-            Type: string
+            - Name: payload_metricas_pressao_oleo_tensao_sensor_v
+              Type: double
 
-          - Name: payload_metricas_temperatura_pressao_pneu_de_temperatura_pneu_c
-            Type: double
+            - Name: payload_metricas_temperatura_arrefecimento_sensor_id
+              Type: string
 
-          - Name: payload_metricas_temperatura_pressao_pneu_de_pressao_pneu_bar
-            Type: double
+            - Name: payload_metricas_temperatura_arrefecimento_temperatura_arrefecimento_c
+              Type: double
 
-          - Name: payload_metricas_temperatura_pressao_pneu_de_tensao_pressao_v
-            Type: double
+            - Name: payload_metricas_temperatura_arrefecimento_resistencia_pt100_ohm
+              Type: double
 
-          - Name: payload_metricas_temperatura_pressao_pneu_dd_temperatura_pneu_c
-            Type: double
+            - Name: payload_metricas_rpm_motor_sensor_id
+              Type: string
 
-          - Name: payload_metricas_temperatura_pressao_pneu_dd_pressao_pneu_bar
-            Type: double
+            - Name: payload_metricas_rpm_motor_rotacao_motor_rpm
+              Type: int
 
-          - Name: payload_metricas_temperatura_pressao_pneu_dd_tensao_pressao_v
-            Type: double
+            - Name: payload_metricas_temperatura_pressao_pneu_de_sensor_id
+              Type: string
 
-          - Name: payload_metricas_temperatura_pressao_pneu_te_sensor_id
-            Type: string
+            - Name: payload_metricas_temperatura_pressao_pneu_de_temperatura_pneu_c
+              Type: double
 
-          - Name: payload_metricas_temperatura_pressao_pneu_te_temperatura_pneu_c
-            Type: double
+            - Name: payload_metricas_temperatura_pressao_pneu_de_pressao_pneu_bar
+              Type: double
 
-          - Name: payload_metricas_temperatura_pressao_pneu_te_pressao_pneu_bar
-            Type: double
+            - Name: payload_metricas_temperatura_pressao_pneu_de_tensao_pressao_v
+              Type: double
 
-          - Name: payload_metricas_temperatura_pressao_pneu_te_tensao_pressao_v
-            Type: double
+            - Name: payload_metricas_temperatura_pressao_pneu_dd_temperatura_pneu_c
+              Type: double
 
-          - Name: payload_metricas_temperatura_pressao_pneu_td_sensor_id
-            Type: string
+            - Name: payload_metricas_temperatura_pressao_pneu_dd_pressao_pneu_bar
+              Type: double
 
-          - Name: payload_metricas_temperatura_pressao_pneu_td_temperatura_pneu_c
-            Type: double
+            - Name: payload_metricas_temperatura_pressao_pneu_dd_tensao_pressao_v
+              Type: double
 
-          - Name: payload_metricas_temperatura_pressao_pneu_td_pressao_pneu_bar
-            Type: double
+            - Name: payload_metricas_temperatura_pressao_pneu_te_sensor_id
+              Type: string
 
-          - Name: payload_metricas_temperatura_pressao_pneu_td_tensao_pressao_v
-            Type: double
+            - Name: payload_metricas_temperatura_pressao_pneu_te_temperatura_pneu_c
+              Type: double
 
-          - Name: payload_metricas_temperatura_freio_de_sensor_id
-            Type: string
+            - Name: payload_metricas_temperatura_pressao_pneu_te_pressao_pneu_bar
+              Type: double
 
-          - Name: payload_metricas_temperatura_freio_de_temperatura_freio_c
-            Type: double
+            - Name: payload_metricas_temperatura_pressao_pneu_te_tensao_pressao_v
+              Type: double
 
-          - Name: payload_metricas_temperatura_freio_dd_sensor_id
-            Type: string
+            - Name: payload_metricas_temperatura_pressao_pneu_td_sensor_id
+              Type: string
 
-          - Name: payload_metricas_temperatura_freio_dd_temperatura_freio_c
-            Type: double
+            - Name: payload_metricas_temperatura_pressao_pneu_td_temperatura_pneu_c
+              Type: double
 
-          - Name: payload_metricas_temperatura_freio_te_sensor_id
-            Type: string
+            - Name: payload_metricas_temperatura_pressao_pneu_td_pressao_pneu_bar
+              Type: double
 
-          - Name: payload_metricas_temperatura_freio_te_temperatura_freio_c
-            Type: double
+            - Name: payload_metricas_temperatura_pressao_pneu_td_tensao_pressao_v
+              Type: double
 
-          - Name: payload_metricas_temperatura_freio_td_sensor_id
-            Type: string
+            - Name: payload_metricas_temperatura_freio_de_sensor_id
+              Type: string
 
-          - Name: payload_metricas_temperatura_freio_td_temperatura_freio_c
-            Type: double
+            - Name: payload_metricas_temperatura_freio_de_temperatura_freio_c
+              Type: double
+
+            - Name: payload_metricas_temperatura_freio_dd_sensor_id
+              Type: string
+
+            - Name: payload_metricas_temperatura_freio_dd_temperatura_freio_c
+              Type: double
+
+            - Name: payload_metricas_temperatura_freio_te_sensor_id
+              Type: string
+
+            - Name: payload_metricas_temperatura_freio_te_temperatura_freio_c
+              Type: double
+
+            - Name: payload_metricas_temperatura_freio_td_sensor_id
+              Type: string
+
+            - Name: payload_metricas_temperatura_freio_td_temperatura_freio_c
+              Type: double
 
 Outputs:
 
