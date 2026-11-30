@@ -116,6 +116,7 @@ Resources:
             - Name: metricas
               Type: "struct<pressao_oleo:struct<sensor_id:string,pressao_oleo_bar:double,tensao_sensor_v:double>,temperatura_arrefecimento:struct<sensor_id:string,temperatura_arrefecimento_c:double,resistencia_pt100_ohm:double>,rpm_motor:struct<sensor_id:string,rotacao_motor_rpm:int>,temperatura_pressao_pneu:struct<de:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>,dd:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>,te:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>,td:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>>,temperatura_freio:struct<de:struct<sensor_id:string,temperatura_freio_c:double>,dd:struct<sensor_id:string,temperatura_freio_c:double>,te:struct<sensor_id:string,temperatura_freio_c:double>,td:struct<sensor_id:string,temperatura_freio_c:double>>>>"
 
+# teste
   TbTrustedIngestions:
     Type: AWS::Glue::Table
     Properties:
