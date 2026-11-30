@@ -43,26 +43,6 @@ Resources:
           Database para catalogação de dados RAW
           utilizando AWS Glue Data Catalog e Athena.
 
-  AthenaWorkGroup:
-    Type: AWS::Athena::WorkGroup
-
-    Properties:
-      Name: !Ref AthenaWorkGroupName
-
-      Description: >
-        WorkGroup Athena integrado ao Glue Data Catalog.
-
-      State: ENABLED
-
-      WorkGroupConfiguration:
-        ResultConfiguration:
-          OutputLocation: !Sub
-            - s3://${Bucket}/athena-results/
-            - Bucket: !Ref AthenaResultsBucket
-
-        EnforceWorkGroupConfiguration: true
-        PublishCloudWatchMetricsEnabled: true
-
   TbRawIngestions:
     Type: AWS::Glue::Table
     Properties:
@@ -319,8 +299,8 @@ Outputs:
     Value: !Ref AWS::AccountId
 
   AthenaWorkGroup:
-    Description: Nome do Athena WorkGroup.
-    Value: !Ref AthenaWorkGroup
+    Description: Nome do Athena WorkGroup existente.
+    Value: !Ref AthenaWorkGroupName
 
   AthenaResultsLocation:
     Description: Local dos resultados Athena.
