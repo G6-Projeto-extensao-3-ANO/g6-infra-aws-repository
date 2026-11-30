@@ -83,8 +83,8 @@ Resources:
             Type: string
 
         StorageDescriptor:
-          Location: !Sub "s3://${DataBucketRaw}/data/historico/"
-          
+          Location: !Sub "s3://${DataBucketRaw}/data/tb_raw_ingestions/"
+
           InputFormat: org.apache.hadoop.mapred.TextInputFormat
           OutputFormat: org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat
 
@@ -92,31 +92,30 @@ Resources:
             SerializationLibrary: org.openx.data.jsonserde.JsonSerDe
             Parameters:
               ignore.malformed.json: "false"
+              case.insensitive: "true"
 
           Columns:
-            - Name: corrida_id
-              Type: string
-
-            - Name: cliente_id
-              Type: string
-
-            - Name: veiculo_id
-              Type: string
-
+            - Name: schema_version
+              Type: int
             - Name: sessao_id
               Type: string
-
-            - Name: topico
+            - Name: sequencia
+              Type: int
+            - Name: timestamp
               Type: string
-
-            - Name: evento
+            - Name: cliente_id
               Type: string
-
-            - Name: registrado_em
+            - Name: veiculo_id
               Type: string
+            - Name: cenario
+              Type: string
+            - Name: volta
+              Type: int
+            - Name: geolocalizacao
+              Type: "struct<sistema:string,pista:string,x:int,y:int,indice_ponto:int,total_pontos:int,trecho:string>"
+            - Name: metricas
+              Type: "struct<pressao_oleo:struct<sensor_id:string,pressao_oleo_bar:double,tensao_sensor_v:double>,temperatura_arrefecimento:struct<sensor_id:string,temperatura_arrefecimento_c:double,resistencia_pt100_ohm:double>,rpm_motor:struct<sensor_id:string,rotacao_motor_rpm:int>,temperatura_pressao_pneu:struct<de:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>,dd:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>,te:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>,td:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>>,temperatura_freio:struct<de:struct<sensor_id:string,temperatura_freio_c:double>,dd:struct<sensor_id:string,temperatura_freio_c:double>,te:struct<sensor_id:string,temperatura_freio_c:double>,td:struct<sensor_id:string,temperatura_freio_c:double>>>>"
 
-            - Name: payload
-              Type: "struct<schema_version:int,sessao_id:string,sequencia:int,timestamp:string,cliente_id:string,veiculo_id:string,cenario:string,volta:int,geolocalizacao:struct<sistema:string,pista:string,x:int,y:int,indice_ponto:int,total_pontos:int,trecho:string>,metricas:struct<pressao_oleo:struct<sensor_id:string,pressao_oleo_bar:double,tensao_sensor_v:double>,temperatura_arrefecimento:struct<sensor_id:string,temperatura_arrefecimento_c:double,resistencia_pt100_ohm:double>,rpm_motor:struct<sensor_id:string,rotacao_motor_rpm:int>,temperatura_pressao_pneu:struct<de:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>,dd:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>,te:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>,td:struct<sensor_id:string,temperatura_pneu_c:double,pressao_pneu_bar:double,tensao_pressao_v:double>>,temperatura_freio:struct<de:struct<sensor_id:string,temperatura_freio_c:double>,dd:struct<sensor_id:string,temperatura_freio_c:double>,te:struct<sensor_id:string,temperatura_freio_c:double>,td:struct<sensor_id:string,temperatura_freio_c:double>>>>"
 
   TbTrustedIngestions:
     Type: AWS::Glue::Table
@@ -138,7 +137,7 @@ Resources:
             Type: string
 
         StorageDescriptor:
-          Location: !Sub "s3://${DataBucketTrusted}/data/historico/"
+          Location: !Sub "s3://${DataBucketTrusted}/data/tb_trusted_ingestions/"
 
           InputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
           OutputFormat: org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
