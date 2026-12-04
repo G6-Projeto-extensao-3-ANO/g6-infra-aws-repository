@@ -13,11 +13,11 @@ Resources:
     UpdateReplacePolicy: Retain
 
     Properties:
-      BucketName: g6-01-bucket-raw # Caio
+      #BucketName: g6-01-bucket-raw # Caio
       # BucketName: g6-02-bucket-raw # Duda
       # BucketName: g6-03-bucket-raw # Gui
       # BucketName: g6-04-bucket-raw # Robert
-      # BucketName: g6-05-bucket-raw # Feitosa
+      BucketName: g6-05-bucket-raw # Feitosa
 
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
