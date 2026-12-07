@@ -231,6 +231,9 @@ Resources:
             - Name: payload_metricas_temperatura_pressao_pneu_de_tensao_pressao_v
               Type: double
 
+            - Name: payload_metricas_temperatura_pressao_pneu_dd_sensor_id
+              Type: string
+
             - Name: payload_metricas_temperatura_pressao_pneu_dd_temperatura_pneu_c
               Type: double
 
@@ -311,5 +314,5 @@ Outputs:
     Value: !Sub s3://${DataBucketRaw}/data/historico/
   
   TrustedTableLocation:
-    Description: Local dos arquivos TRUSTED.
+    Description: Local dos arquivos TRUSTED. # Trusted
     Value: !Sub s3://${DataBucketTrusted}/data/historico/
