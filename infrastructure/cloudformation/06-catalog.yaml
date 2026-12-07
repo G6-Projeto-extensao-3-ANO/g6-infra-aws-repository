@@ -314,5 +314,5 @@ Outputs:
     Value: !Sub s3://${DataBucketRaw}/data/historico/
   
   TrustedTableLocation:
-    Description: Local dos arquivos TRUSTED.
+    Description: Local dos arquivos TRUSTED. # Trusted
     Value: !Sub s3://${DataBucketTrusted}/data/historico/
