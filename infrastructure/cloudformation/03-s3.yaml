@@ -16,8 +16,8 @@ Resources:
       #BucketName: g6-01-bucket-raw # Caio
       # BucketName: g6-02-bucket-raw # Duda
       # BucketName: g6-03-bucket-raw # Gui
-      # BucketName: g6-04-bucket-raw # Robert
-      BucketName: g6-05-bucket-raw # Feitosa
+      BucketName: g6-04-bucket-raw # Robert
+      # BucketName: g6-05-bucket-raw # Feitosa
 
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
@@ -43,10 +43,10 @@ Resources:
     UpdateReplacePolicy: Retain
 
     Properties:
-      BucketName: g6-01-bucket-trusted # Caio
+      # BucketName: g6-01-bucket-trusted # Caio
       # BucketName: g6-02-bucket-trusted # Duda
       # BucketName: g6-03-bucket-trusted # Gui
-      # BucketName: g6-04-bucket-trusted # Robert
+      BucketName: g6-04-bucket-trusted # Robert
       # BucketName: g6-05-bucket-trusted # Feitosa
 
       PublicAccessBlockConfiguration:
@@ -73,10 +73,10 @@ Resources:
     UpdateReplacePolicy: Retain
 
     Properties:
-      BucketName: g6-01-bucket-client # Caio
+      # BucketName: g6-01-bucket-client # Caio
       # BucketName: g6-02-bucket-client # Duda
       # BucketName: g6-03-bucket-client # Gui
-      # BucketName: g6-04-bucket-client # Robert
+      BucketName: g6-04-bucket-client # Robert
       # BucketName: g6-05-bucket-client # Feitosa
 
       PublicAccessBlockConfiguration:
