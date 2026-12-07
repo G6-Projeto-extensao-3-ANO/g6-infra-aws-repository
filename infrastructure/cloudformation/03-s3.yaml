@@ -13,7 +13,7 @@ Resources:
     UpdateReplacePolicy: Retain
 
     Properties:
-      #BucketName: g6-01-bucket-raw # Caio
+      # BucketName: g6-01-bucket-raw # Caio
       # BucketName: g6-02-bucket-raw # Duda
       # BucketName: g6-03-bucket-raw # Gui
       BucketName: g6-04-bucket-raw # Robert
